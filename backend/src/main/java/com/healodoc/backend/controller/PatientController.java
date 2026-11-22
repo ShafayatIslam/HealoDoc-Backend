@@ -4,6 +4,7 @@ import com.healodoc.backend.dto.PatientRequest;
 import com.healodoc.backend.dto.PatientResponse;
 import com.healodoc.backend.service.PatientService;
 import com.healodoc.backend.service.UserService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.Resource;
 import org.springframework.http.MediaType;
@@ -23,7 +24,7 @@ public class PatientController {
     final private PatientService patientService;
 
     @PostMapping(value = "/registration", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<String> registerPatient(@ModelAttribute PatientRequest request) throws IOException {
+    public ResponseEntity<String> registerPatient(@ModelAttribute @Valid PatientRequest request) throws IOException {
         userService.registerPatient(request);
         return ResponseEntity.ok("Registration Successful.");
     }
