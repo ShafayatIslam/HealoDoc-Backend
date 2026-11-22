@@ -58,4 +58,10 @@ public class PatientController {
         patientService.updatePhoto(id, photo);
         return ResponseEntity.ok("Photo Updated Successfully.");
     }
+
+    @DeleteMapping("/deletion/{id}")
+    public ResponseEntity<String> deletePatient(@PathVariable Long id) throws IOException {
+        userService.deletePatient(id);
+        return ResponseEntity.ok("Patient data deleted successfully.");
+    }
 }
