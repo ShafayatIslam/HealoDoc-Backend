@@ -4,6 +4,8 @@ import com.healodoc.backend.model.Gender;
 import com.healodoc.backend.model.Patient;
 import com.healodoc.backend.model.Role;
 import com.healodoc.backend.model.User;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -19,7 +21,11 @@ public class PatientRequest {
     private LocalDate DateOfBirth;
     private String bloodGroup;
     private Gender gender;
+
+    @Email
+    @NotBlank
     private String email;
+
     private MultipartFile photo;
 
     public static User toUser(PatientRequest request){
