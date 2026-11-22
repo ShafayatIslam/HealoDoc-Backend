@@ -17,6 +17,7 @@ public class PatientResponse {
     private Gender gender;
     private LocalDate regDate;
     private String photoUrl;
+    private Integer age;
 
     public static PatientResponse fromPatient(Patient patient){
         PatientResponse response = new PatientResponse();
