@@ -12,6 +12,8 @@ import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.Period;
 
 @Service
 @RequiredArgsConstructor
@@ -29,6 +31,11 @@ public class PatientService {
 
         PatientResponse response = PatientResponse.fromPatient(p);
         response.setPhotoUrl(photoUrl);
+
+        LocalDate dob = p.getDateOfBirth();
+        Integer age = Period.between(dob, LocalDate.now()).getYears();
+        response.setAge(age);
+
         return response;
     }
 
