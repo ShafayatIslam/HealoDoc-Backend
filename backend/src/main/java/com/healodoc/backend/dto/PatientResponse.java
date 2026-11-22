@@ -25,6 +25,7 @@ public class PatientResponse {
         response.username = patient.getUser().getUsername();
         response.email = patient.getEmail();
         response.dateOfBirth = patient.getDateOfBirth();
+        response.bloodGroup = patient.getBloodGroup();
         response.gender = patient.getGender();
         response.regDate = patient.getRegDate();
         return response;

@@ -59,4 +59,15 @@ public class UserService {
         return UserResponse.fromUser(user);
     }
 
+    public void deletePatient(Long id) throws IOException {
+        User user = userRepo.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User Not Found!"));
+        Patient patient = patientRepo.findById(id).orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Patient Details Not Found!"));
+
+        if(patient.getPhoto() != null){
+            fileStorageService.deletePhoto("patient-photos", patient.getPhoto());
+        }
+
+        userRepo.delete(user);
+    }
+
 }
