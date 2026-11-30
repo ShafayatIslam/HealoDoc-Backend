@@ -29,7 +29,7 @@ public class PatientController {
         return ResponseEntity.ok("Registration Successful.");
     }
 
-    @GetMapping("/details/{id}")
+    @GetMapping("/{id}")
     public ResponseEntity<PatientResponse> getPatientDetails(@PathVariable Long id){
         return ResponseEntity.ok(patientService.getPatientDetails(id));
     }
@@ -47,7 +47,7 @@ public class PatientController {
                 .body(photo);
     }
 
-    @PutMapping("/details/{id}")
+    @PutMapping("/{id}")
     public ResponseEntity<String> updatePatientDetails(@PathVariable Long id, @RequestBody PatientRequest request){
         patientService.updatePatientDetails(id, request);
         return ResponseEntity.ok("Profile Updated Successfully.");
@@ -59,7 +59,7 @@ public class PatientController {
         return ResponseEntity.ok("Photo Updated Successfully.");
     }
 
-    @DeleteMapping("/deletion/{id}")
+    @DeleteMapping("/{id}")
     public ResponseEntity<String> deletePatient(@PathVariable Long id) throws IOException {
         userService.deletePatient(id);
         return ResponseEntity.ok("Patient data deleted successfully.");
