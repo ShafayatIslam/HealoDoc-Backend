@@ -24,7 +24,7 @@ public class PatientController {
     final private PatientService patientService;
 
     @PostMapping(value = "/registration", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public ResponseEntity<String> registerPatient(@ModelAttribute @Valid PatientRequest request) throws IOException {
+    public ResponseEntity<String> registerPatient(@Valid @ModelAttribute PatientRequest request) throws IOException {
         userService.registerPatient(request);
         return ResponseEntity.ok("Registration Successful.");
     }
